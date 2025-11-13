@@ -1,0 +1,294 @@
+{% extends "base.html" %}
+
+{% block title %}Document Verification - Legal Verification Protocol{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Disclaimers Alert -->
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <h5 class="alert-heading">⚠️ CRITICAL LEGAL DISCLAIMERS</h5>
+        <ul class="mb-0">
+            <li><strong>NOT legal advice or representation</strong></li>
+            <li>NOT regulated by SRA or Bar Standards Board</li>
+            <li>Does NOT create solicitor-client relationship</li>
+            <li>Provides information-only document review</li>
+            <li><strong>Users must seek qualified legal representation for legal advice</strong></li>
+        </ul>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">📄 Document Verification</h4>
+                </div>
+                <div class="card-body">
+                    <form id="verificationForm">
+                        <!-- Document Type -->
+                        <div class="mb-3">
+                            <label for="documentType" class="form-label">Document Type *</label>
+                            <select class="form-select" id="documentType" name="document_type" required>
+                                {% for doc_type in document_types %}
+                                <option value="{{ doc_type }}">{{ doc_type }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Verification Focus -->
+                        <div class="mb-3">
+                            <label for="verificationFocus" class="form-label">
+                                Verification Focus <small class="text-muted">(Optional)</small>
+                            </label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="verificationFocus"
+                                   name="verification_focus"
+                                   placeholder="e.g., case law citations, procedural compliance">
+                            <small class="form-text text-muted">
+                                Specify particular areas to prioritize in the verification
+                            </small>
+                        </div>
+
+                        <!-- File Upload -->
+                        <div class="mb-3">
+                            <label for="documentFile" class="form-label">Upload Document</label>
+                            <input type="file"
+                                   class="form-control"
+                                   id="documentFile"
+                                   name="document_file"
+                                   accept=".txt,.pdf,.docx">
+                            <small class="form-text text-muted">
+                                Supported formats: TXT
+                                {% if pdf_support %}, PDF{% endif %}
+                                {% if docx_support %}, DOCX{% endif %}
+                                (Max 16MB)
+                            </small>
+                        </div>
+
+                        <div class="text-center mb-3">
+                            <strong>- OR -</strong>
+                        </div>
+
+                        <!-- Text Input -->
+                        <div class="mb-3">
+                            <label for="documentText" class="form-label">Paste Document Text</label>
+                            <textarea class="form-control"
+                                      id="documentText"
+                                      name="document_text"
+                                      rows="8"
+                                      placeholder="Paste your legal document text here..."></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg" id="verifyBtn">
+                                <span id="verifyBtnText">🔍 Verify Document</span>
+                                <span id="verifyBtnSpinner" class="spinner-border spinner-border-sm d-none" role="status">
+                                    <span class="visually-hidden">Verifying...</span>
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Verification Results -->
+            <div class="card shadow mt-4 d-none" id="resultsCard">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">✓ Verification Results</h5>
+                </div>
+                <div class="card-body">
+                    <div id="verificationResults" class="verification-output"></div>
+
+                    <!-- Follow-up Questions -->
+                    <div class="mt-4">
+                        <h6>Ask Follow-up Questions:</h6>
+                        <form id="followupForm">
+                            <div class="input-group">
+                                <input type="text"
+                                       class="form-control"
+                                       id="followupQuestion"
+                                       placeholder="e.g., Can you elaborate on the citation issues?">
+                                <button type="submit" class="btn btn-outline-primary" id="followupBtn">
+                                    Ask
+                                </button>
+                            </div>
+                        </form>
+                        <div id="followupResults" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Quick Guide -->
+            <div class="card shadow mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">📖 Quick Guide</h5>
+                </div>
+                <div class="card-body">
+                    <h6>What This Tool Does:</h6>
+                    <ul class="small">
+                        <li>Verifies employment law documents against UK legal standards</li>
+                        <li>Checks case law citations and statutory provisions</li>
+                        <li>Assesses procedural compliance (ET/EAT Rules 2024)</li>
+                        <li>Evaluates pleading quality and particularity</li>
+                        <li>Identifies gaps and inconsistencies</li>
+                    </ul>
+
+                    <h6 class="mt-3">Supported Documents:</h6>
+                    <ul class="small">
+                        <li>ET1/ET3 forms</li>
+                        <li>Tribunal submissions</li>
+                        <li>Written reasons</li>
+                        <li>EAT appeals</li>
+                        <li>Skeleton arguments</li>
+                        <li>Applications (amendment, reconsideration, etc.)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Verification History -->
+            {% if history %}
+            <div class="card shadow">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">📜 Recent Verifications</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group">
+                        {% for item in history[-5:] %}
+                        <div class="list-group-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">{{ item.document_type }}</h6>
+                                <small>{{ item.timestamp[:10] }}</small>
+                            </div>
+                            <p class="mb-1 small text-muted">{{ item.document_preview }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button class="btn btn-sm btn-outline-danger mt-3 w-100" id="clearHistoryBtn">
+                        Clear History
+                    </button>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Form submission handling
+    document.getElementById('verificationForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const form = e.target;
+        const formData = new FormData(form);
+
+        // Show loading state
+        const verifyBtn = document.getElementById('verifyBtn');
+        const verifyBtnText = document.getElementById('verifyBtnText');
+        const verifyBtnSpinner = document.getElementById('verifyBtnSpinner');
+        const resultsCard = document.getElementById('resultsCard');
+        const verificationResults = document.getElementById('verificationResults');
+
+        verifyBtnText.classList.add('d-none');
+        verifyBtnSpinner.classList.remove('d-none');
+        verifyBtn.disabled = true;
+        resultsCard.classList.add('d-none');
+
+        try {
+            const response = await fetch('/api/verify', {
+                method: 'POST',
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (data.error) {
+                alert('Error: ' + data.error);
+            } else {
+                // Display results
+                verificationResults.innerHTML = '<pre class="verification-text">' +
+                    escapeHtml(data.verification_result) + '</pre>';
+                resultsCard.classList.remove('d-none');
+
+                // Scroll to results
+                resultsCard.scrollIntoView({ behavior: 'smooth' });
+            }
+        } catch (error) {
+            alert('Error: ' + error.message);
+        } finally {
+            // Reset button state
+            verifyBtnText.classList.remove('d-none');
+            verifyBtnSpinner.classList.add('d-none');
+            verifyBtn.disabled = false;
+        }
+    });
+
+    // Follow-up form handling
+    document.getElementById('followupForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const question = document.getElementById('followupQuestion').value;
+        const followupResults = document.getElementById('followupResults');
+        const followupBtn = document.getElementById('followupBtn');
+
+        followupBtn.disabled = true;
+        followupBtn.textContent = 'Asking...';
+
+        try {
+            const response = await fetch('/api/followup', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ question })
+            });
+
+            const data = await response.json();
+
+            if (data.error) {
+                alert('Error: ' + data.error);
+            } else {
+                // Display follow-up response
+                const responseDiv = document.createElement('div');
+                responseDiv.className = 'alert alert-info mt-2';
+                responseDiv.innerHTML = '<strong>Q: ' + escapeHtml(question) + '</strong><br>' +
+                    '<pre class="mb-0 mt-2">' + escapeHtml(data.response) + '</pre>';
+                followupResults.appendChild(responseDiv);
+
+                // Clear input
+                document.getElementById('followupQuestion').value = '';
+            }
+        } catch (error) {
+            alert('Error: ' + error.message);
+        } finally {
+            followupBtn.disabled = false;
+            followupBtn.textContent = 'Ask';
+        }
+    });
+
+    // Clear history button
+    const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+    if (clearHistoryBtn) {
+        clearHistoryBtn.addEventListener('click', async () => {
+            if (confirm('Clear verification history and start a new session?')) {
+                await fetch('/api/clear-session', { method: 'POST' });
+                location.reload();
+            }
+        });
+    }
+
+    // Helper function to escape HTML
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+</script>
+{% endblock %}

@@ -14,6 +14,12 @@ from ._errors import (
 from ._internal.transport import Transport
 from ._version import __version__
 from .client import ClaudeSDKClient
+from .legal_verification_agent import (
+    LEGAL_DISCLAIMERS,
+    SUPPORTED_DOCUMENT_TYPES,
+    LegalVerificationAgent,
+    verify_legal_document,
+)
 from .query import query
 from .types import (
     AgentDefinition,
@@ -302,6 +308,11 @@ __all__ = [
     # Transport
     "Transport",
     "ClaudeSDKClient",
+    # Legal Verification Agent
+    "LegalVerificationAgent",
+    "verify_legal_document",
+    "LEGAL_DISCLAIMERS",
+    "SUPPORTED_DOCUMENT_TYPES",
     # Types
     "PermissionMode",
     "McpServerConfig",

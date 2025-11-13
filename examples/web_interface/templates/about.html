@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}About - Legal Verification Protocol{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">About the Legal Verification Protocol Agent</h3>
+                </div>
+                <div class="card-body">
+                    <h4>🎯 Purpose</h4>
+                    <p>
+                        The Legal Verification Protocol Agent is an educational tool designed to provide
+                        structured, systematic critique of UK employment tribunal and appellate documents
+                        against substantive law, procedural requirements, and drafting standards.
+                    </p>
+
+                    <h4 class="mt-4">✨ Key Features</h4>
+                    <ul>
+                        <li><strong>Extended Thinking Mode:</strong> Utilizes Claude's advanced reasoning for complex legal analysis</li>
+                        <li><strong>Web Search Integration:</strong> Verifies current case law and 2024 procedural rules in real-time</li>
+                        <li><strong>Low Temperature Analysis:</strong> Maintains precision and consistency in legal reasoning</li>
+                        <li><strong>Document Upload Support:</strong> Accepts text, PDF, and DOCX formats</li>
+                        <li><strong>Interactive Refinement:</strong> Ask follow-up questions about specific findings</li>
+                        <li><strong>Citation Verification:</strong> Validates each case citation and statutory reference</li>
+                    </ul>
+
+                    <h4 class="mt-4">🔍 What It Verifies</h4>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <h6>Substantive Law</h6>
+                            <ul class="small">
+                                <li>Legal claims properly grounded in statute/common law</li>
+                                <li>Correct citation of statutory provisions</li>
+                                <li>Proper case law authorities</li>
+                                <li>Accurate legal tests and frameworks</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Procedural Compliance</h6>
+                            <ul class="small">
+                                <li>ET Rules 2024 / EAT Rules 2024 compliance</li>
+                                <li>Time limits and notice requirements</li>
+                                <li>Mandatory sections and formalities</li>
+                                <li>Practice Direction requirements</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-md-6">
+                            <h6>Pleading Standards</h6>
+                            <ul class="small">
+                                <li>Sufficient factual particulars</li>
+                                <li>Clear identification of issues</li>
+                                <li>Distinction between fact and legal conclusion</li>
+                                <li>No bare assertions without foundation</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Reasoning Quality</h6>
+                            <ul class="small">
+                                <li>Logical flow and coherence</li>
+                                <li>No contradictions or gaps</li>
+                                <li>Proper connection between facts and arguments</li>
+                                <li>Internal consistency</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h4 class="mt-4">📋 Supported Documents</h4>
+                    <ul>
+                        <li>ET1 (Employment Tribunal Claim Form)</li>
+                        <li>ET3 (Employment Tribunal Response Form)</li>
+                        <li>Tribunal submissions and applications</li>
+                        <li>Written reasons from tribunals</li>
+                        <li>EAT grounds of appeal</li>
+                        <li>Skeleton arguments</li>
+                        <li>Applications for amendment, reconsideration, and case management</li>
+                    </ul>
+
+                    <div class="alert alert-danger mt-4">
+                        <h5 class="alert-heading">⚠️ CRITICAL LEGAL DISCLAIMERS</h5>
+                        <p><strong>This is an educational verification tool, NOT legal advice or representation:</strong></p>
+                        <ul>
+                            <li><strong>NOT regulated</strong> by the Solicitors Regulation Authority (SRA) or Bar Standards Board (BSB)</li>
+                            <li><strong>NOT a solicitor's practice</strong> or barrister's chambers</li>
+                            <li><strong>Does NOT create</strong> a solicitor-client or barrister-client relationship</li>
+                            <li><strong>Does NOT provide</strong> legal advice or formal representation</li>
+                            <li><strong>Provides information-only</strong> document review and educational feedback</li>
+                            <li><strong>Users remain solely responsible</strong> for all deadlines, filings, and legal decisions</li>
+                        </ul>
+                        <p class="mb-0">
+                            <strong>⚖️ Users MUST seek qualified legal representation from a regulated solicitor or barrister.
+                            This tool cannot and does not replace professional legal counsel.</strong>
+                        </p>
+                    </div>
+
+                    <h4 class="mt-4">🛠️ Technology</h4>
+                    <p>
+                        Built using the <a href="https://github.com/anthropics/claude-agent-sdk-python" target="_blank">Claude Agent SDK</a>
+                        and powered by Claude Sonnet 4.5, this tool leverages:
+                    </p>
+                    <ul>
+                        <li>Advanced AI reasoning capabilities</li>
+                        <li>Real-time web search for legal verification</li>
+                        <li>Extended thinking mode for complex analysis</li>
+                        <li>Optimized temperature settings for legal consistency</li>
+                    </ul>
+
+                    <h4 class="mt-4">🔒 Privacy & Data</h4>
+                    <p>
+                        Document verifications are processed in real-time and are not permanently stored on our servers.
+                        Session data is maintained only for the duration of your active session to enable follow-up questions.
+                        When you clear your session or close your browser, all data is deleted.
+                    </p>
+
+                    <h4 class="mt-4">📧 Contact & Support</h4>
+                    <p>
+                        For questions, feedback, or to report issues with this tool, please visit the
+                        <a href="https://github.com/anthropics/claude-agent-sdk-python" target="_blank">GitHub repository</a>.
+                    </p>
+
+                    <div class="text-center mt-4">
+                        <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg">Start Verification</a>
+                        <a href="{{ url_for('donate') }}" class="btn btn-outline-success btn-lg">Support This Project</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

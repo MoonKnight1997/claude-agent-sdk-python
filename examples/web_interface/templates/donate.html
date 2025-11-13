@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Donate - Legal Verification Protocol{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h3 class="mb-0">💚 Support This Project</h3>
+                </div>
+                <div class="card-body">
+                    <p class="lead">
+                        Thank you for considering supporting the Legal Verification Protocol Agent!
+                    </p>
+
+                    <h4 class="mt-4">Why Support?</h4>
+                    <p>
+                        This tool was created to help legal professionals, students, and parties-in-person
+                        ensure their employment tribunal documents meet high standards. Your support helps:
+                    </p>
+                    <ul>
+                        <li>Keep the service running and accessible</li>
+                        <li>Cover API and infrastructure costs</li>
+                        <li>Fund improvements and new features</li>
+                        <li>Support ongoing maintenance and updates</li>
+                        <li>Keep the tool free for educational use</li>
+                    </ul>
+
+                    <h4 class="mt-4">🎯 Donation Options</h4>
+                    <div class="alert alert-info">
+                        <h5>💡 Integration Placeholder</h5>
+                        <p>
+                            To enable donations, integrate one of the following payment providers:
+                        </p>
+                        <ul>
+                            <li><strong>Stripe:</strong> For one-time and recurring donations</li>
+                            <li><strong>PayPal:</strong> For simple donation buttons</li>
+                            <li><strong>GitHub Sponsors:</strong> If this is an open-source project</li>
+                            <li><strong>Buy Me a Coffee:</strong> For casual supporter contributions</li>
+                            <li><strong>Ko-fi:</strong> Alternative to Buy Me a Coffee</li>
+                        </ul>
+                    </div>
+
+                    <h5 class="mt-4">Suggested Integration: Stripe</h5>
+                    <pre class="bg-light p-3"><code># Install Stripe
+pip install stripe
+
+# In your Flask app:
+import stripe
+stripe.api_key = "your_stripe_secret_key"
+
+# Create payment intent endpoint
+@app.route('/api/create-payment-intent', methods=['POST'])
+def create_payment():
+    intent = stripe.PaymentIntent.create(
+        amount=1000,  # Amount in pence (£10.00)
+        currency='gbp',
+    )
+    return jsonify({'clientSecret': intent.client_secret})
+</code></pre>
+
+                    <h4 class="mt-4">🌟 Alternative Ways to Support</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">⭐ Share the Tool</h5>
+                                    <p class="card-text small">
+                                        Help others by sharing this tool with colleagues,
+                                        classmates, and legal communities.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">🐛 Report Issues</h5>
+                                    <p class="card-text small">
+                                        Help improve the tool by reporting bugs or
+                                        suggesting improvements on GitHub.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">💻 Contribute Code</h5>
+                                    <p class="card-text small">
+                                        If you're a developer, contribute improvements
+                                        or new features to the open-source project.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">📝 Provide Feedback</h5>
+                                    <p class="card-text small">
+                                        Share your experience and suggestions to help
+                                        make the tool more useful for everyone.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning mt-4">
+                        <strong>Note:</strong> This is a placeholder donation page. To accept actual donations,
+                        you'll need to:
+                        <ol>
+                            <li>Choose a payment processor (Stripe, PayPal, etc.)</li>
+                            <li>Create an account with the provider</li>
+                            <li>Integrate their API into this application</li>
+                            <li>Comply with financial regulations and data protection laws</li>
+                        </ol>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg">Back to Verification</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
